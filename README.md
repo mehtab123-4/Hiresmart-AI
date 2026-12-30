@@ -1,5 +1,8 @@
 # Hiresmart-AI
-Purpose
+**Live demo:** https://zippy-squirrel-9c8d12.netlify.app
+
+## Purpose
+
 HireSmart AI reads a resume and predicts its job category, helping HR teams sort many resumes quickly.
 
 ## Features
