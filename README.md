@@ -1,5 +1,5 @@
 # Hiresmart-AI
-**Live demo:** https://zippy-squirrel-9c8d12.netlify.app
+**Live demo:**https://hiresmart123.netlify.app/
 
 ## Purpose
 
