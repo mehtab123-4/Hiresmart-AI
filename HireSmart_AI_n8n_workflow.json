@@ -1,0 +1,64 @@
+{
+  "name": "HireSmart AI - Resume Screening",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hiresmart-screen",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a1d5e3b2-7c4f-4f1a-9b20-1a2b3c4d5e6f",
+      "name": "Receive Resume",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "hiresmart-screen-webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR-NGROK-URL.ngrok-free.app/predict",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { resume_text: $json.body?.resume_text ?? $json.resume_text ?? '' } }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "b2e6f4c3-8d5a-4a2b-8c31-2b3c4d5e6f70",
+      "name": "Call HireSmart FastAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Receive Resume": {
+      "main": [
+        [
+          {
+            "node": "Call HireSmart FastAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7c2d1e0f-9a8b-4c6d-b5e4-3f2a1b0c9d8e",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
